@@ -1,0 +1,59 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      flowDevelopmentDict;
+}
+
+functions
+{
+    velocityProfiles
+    {
+        type                sets;
+        libs                ("libsampling.so");
+
+        fields              (U);
+        interpolationScheme cellPoint;
+        setFormat           raw;
+
+        sets
+        {
+            x15_midline
+            {
+                type        uniform;
+                axis        y;
+                start       (15 -0.197 0);
+                end         (15  0.197 0);
+                nPoints     51;
+            }
+
+            x19_midline
+            {
+                type        uniform;
+                axis        y;
+                start       (19 -0.197 0);
+                end         (19  0.197 0);
+                nPoints     51;
+            }
+
+            x15_offcentre
+            {
+                type        uniform;
+                axis        y;
+                start       (15 -0.197 0.10);
+                end         (15  0.197 0.10);
+                nPoints     51;
+            }
+
+            x19_offcentre
+            {
+                type        uniform;
+                axis        y;
+                start       (19 -0.197 0.10);
+                end         (19  0.197 0.10);
+                nPoints     51;
+            }
+        }
+    }
+}

@@ -1,0 +1,39 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      UAvg_x15;
+}
+
+type            surfaceFieldValue;
+libs            ("libfieldFunctionObjects.so");
+
+writeControl    writeTime;
+log             true;
+writeFields     false;
+
+regionType      sampledSurface;
+name            plane_x15;
+
+sampledSurfaceDict
+{
+    type            cuttingPlane;
+
+    planeType       pointAndNormal;
+
+    pointAndNormalDict
+    {
+        point       (15 0 0);
+        normal      (1 0 0);
+    }
+
+    interpolate     false;
+}
+
+operation       areaAverage;
+
+fields
+(
+    U
+);

@@ -1,0 +1,97 @@
+OPENFOAM CASE STUDY: SQUARE HVAC DUCT
+===================================
+
+Case identification: HVAC_duct_Q0p6_D0p20
+
+1. OBJECTIVE
+
+Steady-state turbulent airflow through a straight
+square HVAC duct at a constant volumetric flow rate.
+
+This case is part of a five-size parametric study
+investigating the influence of duct cross-section
+on pressure drop and associated fan energy.
+
+2. GEOMETRY AND MESH
+
+Duct side length:       0.20 m
+Computational length:   20 m
+Cross-sectional area:   0.04000 m2
+Volumetric flow rate:   0.600 m3/s
+Mean inlet velocity:    15.000000 m/s
+
+Structured hexahedral mesh:
+
+Axial cells:            1440
+Cross-sectional cells:  32 x 32
+Total specified cells:  1,474,560
+
+Mesh generation:        blockMesh
+
+3. NUMERICAL METHOD
+
+OpenFOAM version:       v2412
+Solver:                 simpleFoam
+Flow:                   Steady, incompressible
+Turbulence:             Standard k-epsilon RANS
+Pressure coupling:      SIMPLE
+Parallel processes:     8
+
+Air density:            1.2 kg/m3
+Dynamic viscosity:      1.81e-5 Pa.s
+
+4. BOUNDARY CONDITIONS
+
+Inlet: Prescribed mean velocity and turbulence
+       quantities corresponding to the case.
+
+Outlet: Zero-reference kinematic pressure.
+
+Walls: No-slip velocity with turbulence wall
+       functions.
+
+The complete field definitions are in 0/.
+
+5. RUNNING THE CASE
+
+Activate OpenFOAM v2412 in Ubuntu.
+
+From this case directory, execute:
+
+    ./Allrun
+
+The workflow generates the mesh, checks its quality,
+decomposes the domain, executes simpleFoam in
+parallel, reconstructs the final fields and samples
+the pressure at x = 15 m.
+
+6. PRESSURE-DROP EVALUATION
+
+The computational domain extends from x = 0 to 20 m.
+
+Pressure loss is evaluated across the downstream
+5 m section, from x = 15 to 20 m.
+
+Area-averaged kinematic pressure is sampled at
+x = 15 m using the pAvg_x15 function object.
+
+The dimensional pressure difference is obtained
+using the air density and the zero-reference
+outlet pressure.
+
+7. CLEANUP
+
+    ./Allclean
+
+This removes generated solver outputs and mesh data
+from the submission case while preserving the
+simulation input files.
+
+8. CASE CONTENTS
+
+0/          Initial and boundary conditions
+constant/   Physical properties
+system/     Mesh, solver and numerical settings
+Allrun      Case execution script
+Allclean    Cleanup script
+README      Case documentation

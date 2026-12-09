@@ -1,0 +1,39 @@
+oamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      pAvg_x19p9;
+}
+
+type            surfaceFieldValue;
+libs            ("libfieldFunctionObjects.so");
+
+writeControl    writeTime;
+log             true;
+writeFields     false;
+
+regionType      sampledSurface;
+name            plane_x19p9;
+
+sampledSurfaceDict
+{
+    type            cuttingPlane;
+
+    planeType       pointAndNormal;
+
+    pointAndNormalDict
+    {
+        point       (19.9 0 0);
+        normal      (1 0 0);
+    }
+
+    interpolate     false;
+}
+
+operation       areaAverage;
+
+fields
+(
+    p
+);

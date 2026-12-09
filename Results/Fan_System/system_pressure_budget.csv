@@ -1,0 +1,12 @@
+component,pressure_drop_Pa_at_Q0p6,basis,qualification
+Original developed 5m CFD straight duct,6.906286,CFD,"Prescribed flow, downstream 5 m only"
+Clean TROX filter,47.608163,Manufacturer + flow scaling,Housing/filtration fit-up not measured
+ruck cooling coil at 25% glycol,90.180000,Manufacturer-table interpolation,Source conditions differ from original 20C air CFD
+One 90-degree elbow after 5m duct,4.711050,ASHRAE correlation,"Proposed 300x300, R/W 1.5"
+Ideal free jet into large room,26.666667,Boundary assumption,Not a real supply diffuser
+Coil-to-fan inlet 900x300 to round D315,2.398853,ASHRAE Fitting 4-6,Proposed 1.2 m long taper
+Proposed sharp-edged 900x600 intake,0.370370,"ASHRAE Fitting 1-1, idealized geometry","No screen, intake hood, louver, or external weather guard included"
+Proposed filter-plenum-to-coil reducer,0.148148,"ASHRAE Fitting 4-2, Ao/A1>1 tentative table",Housing is a PROPOSAL; seal 490x592 filter in holding frame; casing pressure drop and bypass not verified
+Proposed fan-outlet transition A (width expansion),2.632732,"ASHRAE Fitting 4-2, idealized smooth approach",Immediately behind a fan: actual swirl/outlet nonuniformity and system-effect penalty unquantified
+Proposed fan-outlet transition B (height contraction),1.024234,"ASHRAE Fitting 4-2, Ao/A1>1 tentative table",Back-to-back transition loss independence not manufacturer-validated
+TOTAL_SUBSET_WITH_ASSUMPTIONS,182.646054,CALCULATION ONLY,Excludes filter loading and fan system effects; free discharge assumption

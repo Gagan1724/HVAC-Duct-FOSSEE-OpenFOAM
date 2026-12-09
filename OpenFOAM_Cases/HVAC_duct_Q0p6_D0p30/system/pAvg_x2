@@ -1,0 +1,32 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      pAvg_x2;
+}
+
+type            surfaceFieldValue;
+libs            (fieldFunctionObjects);
+
+log             true;
+writeFields     false;
+writeArea       true;
+
+regionType      sampledSurface;
+name            plane_x2;
+
+sampledSurfaceDict
+{
+    type            cuttingPlane;
+    point           (2 0 0);
+    normal          (1 0 0);
+    interpolate     true;
+}
+
+operation       areaAverage;
+
+fields
+(
+    p
+);

@@ -1,0 +1,24 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      pAvg_inlet;
+}
+
+type            surfaceFieldValue;
+libs            (fieldFunctionObjects);
+
+log             true;
+writeFields     false;
+writeArea       true;
+
+regionType      patch;
+name            inlet;
+
+operation       areaAverage;
+
+fields
+(
+    p
+);

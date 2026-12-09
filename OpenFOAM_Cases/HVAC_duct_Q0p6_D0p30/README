@@ -1,0 +1,88 @@
+HVAC DUCT FLOW — OPENFOAM REFERENCE CASE
+=======================================
+
+1. CASE DESCRIPTION
+
+Steady-state turbulent airflow through a straight square duct.
+
+Computational domain:
+    Length:               20 m
+    Square duct side:     0.30 m
+    Cross-sectional area: 0.09 m2
+
+Operating conditions:
+    Volume flow rate:     0.600 m3/s
+    Mean inlet velocity:  6.666667 m/s
+    Air density:          1.2 kg/m3
+    Kinematic viscosity:  1.50833e-5 m2/s
+    Turbulence intensity: 5%
+
+2. NUMERICAL METHOD
+
+    Software:             OpenFOAM v2412
+    Solver:               simpleFoam
+    Flow model:           Incompressible, steady-state RANS
+    Turbulence model:     Standard kEpsilon
+    Pressure coupling:    SIMPLE
+    Mesh:                 Structured hexahedral, blockMesh
+    Specified cells:      983040
+    Parallel processes:   8
+
+3. BOUNDARY CONDITIONS
+
+    Inlet:   Fixed velocity and turbulence conditions
+    Outlet:  Zero-reference kinematic pressure
+    Walls:   No-slip with turbulence wall functions
+
+4. RUNNING THE CASE
+
+Activate the OpenFOAM v2412 environment.
+
+From this case directory:
+
+    ./Allrun
+
+The script generates the mesh, checks its quality, decomposes
+the case, runs simpleFoam using eight MPI processes, reconstructs
+the final solution and samples the pressure field.
+
+5. PRESSURE-DROP EVALUATION
+
+The first 15 m of the computational duct provides flow development.
+The downstream 5 m is used for the friction-pressure comparison.
+
+The function object pAvg_x15 calculates the area-averaged kinematic
+pressure on the cross-section at x = 15 m.
+
+With zero-reference pressure at x = 20 m:
+
+    Delta_P = rho * [p_k(x=15 m) - p_k(x=20 m)]
+
+The recorded reference run converged after 679 SIMPLE iterations.
+Its evaluated downstream pressure drop was 6.906286 Pa.
+
+This value is the saved reference result, not a newly generated result
+from the submission copy.
+
+6. CLEANING GENERATED OUTPUTS
+
+    ./Allclean
+
+Allclean removes generated meshes, processor directories, solution
+times, post-processing output and associated logs from this case copy.
+
+It preserves the initial conditions and input dictionaries.
+
+7. REPRODUCIBILITY
+
+The required input files are contained in:
+
+    0/
+    constant/
+    system/
+
+The blockMeshDict provides the original geometry and mesh definition.
+Generated meshes and solved fields are intentionally omitted from
+this clean reference case.
+
+This case forms one part of the complete parametric HVAC duct study.

@@ -1,0 +1,12 @@
+quantity,value
+Target airflow (m3/s),0.6
+Required pressure (Pa),182.646
+Linear voltage estimate (V),8.366888997033469
+Affinity speed estimate (rpm),1504.1022970319564
+Affinity voltage estimate (V),8.43129383093311
+Power from 8V curve (W),284.99039407877314
+Power from 10V curve (W),280.01294915256153
+Energy from 8V power (kWh/year),1139.9615763150925
+Energy from 10V power (kWh/year),1120.0517966102461
+8V-to-10V pressure error (%),-1.2707485915368189
+10V-to-8V pressure error (%),2.4161144063041817

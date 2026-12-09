@@ -1,0 +1,95 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      sampleDict;
+}
+
+type            sets;
+libs            ("libsampling.so");
+
+interpolationScheme cellPoint;
+
+setFormat       raw;
+
+fields
+(
+    U
+    p
+);
+
+sets
+{
+    centerline
+    {
+        type        uniform;
+        axis        x;
+        start       (14 0 0);
+        end         (19.95 0 0);
+        nPoints     250;
+    }
+
+    profile_x14
+    {
+        type        uniform;
+        axis        y;
+        start       (14 -0.149 0);
+        end         (14  0.149 0);
+        nPoints     81;
+    }
+
+    profile_x15
+    {
+        type        uniform;
+        axis        y;
+        start       (15 -0.149 0);
+        end         (15  0.149 0);
+        nPoints     81;
+    }
+
+    profile_x16
+    {
+        type        uniform;
+        axis        y;
+        start       (16 -0.149 0);
+        end         (16  0.149 0);
+        nPoints     81;
+    }
+
+    profile_x17
+    {
+        type        uniform;
+        axis        y;
+        start       (17 -0.149 0);
+        end         (17  0.149 0);
+        nPoints     81;
+    }
+
+    profile_x18
+    {
+        type        uniform;
+        axis        y;
+        start       (18 -0.149 0);
+        end         (18  0.149 0);
+        nPoints     81;
+    }
+
+    profile_x19
+    {
+        type        uniform;
+        axis        y;
+        start       (19 -0.149 0);
+        end         (19  0.149 0);
+        nPoints     81;
+    }
+
+    profile_x19p9
+    {
+        type        uniform;
+        axis        y;
+        start       (19.9 -0.149 0);
+        end         (19.9  0.149 0);
+        nPoints     81;
+    }
+}

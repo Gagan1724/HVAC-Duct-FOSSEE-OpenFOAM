@@ -1,0 +1,4 @@
+velocity_m_s,mesh,mesh_cells,reynolds_number,final_solution_time,p_x15_kinematic_m2_s2,cfd_delta_p_5m_pa,colebrook_friction_factor,colebrook_delta_p_5m_pa,deviation_percent,passes_10_percent,source_kind,source_path
+4.0,medium,1920000,79558.01105,938,2.2958338,2.75500056,0.0188788829,3.020621267,-8.793579,True,surfaceFieldValue.dat,01_Validation/HVAC_duct_4ms_20m_kEpsilon_medium/postProcessing/pAvg_x15/938/surfaceFieldValue.dat
+8.0,baseline,983040,159116.0221,668,7.997635,9.597162,0.0163613736,10.471279113,-8.347759,True,postProcessing log (fallback),01_Validation/HVAC_duct_8ms_20m_kEpsilon/log.postProcess.pAvg_x15
+12.0,fine,3750000,238674.03315,1241,16.665205,19.998246,0.015108872,21.756775642,-8.082676,True,surfaceFieldValue.dat,01_Validation/HVAC_duct_12ms_20m_kEpsilon_fine/postProcessing/pAvg_x15/0/surfaceFieldValue.dat

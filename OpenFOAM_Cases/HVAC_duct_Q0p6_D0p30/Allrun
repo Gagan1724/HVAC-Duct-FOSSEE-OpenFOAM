@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+if [[ ! -f .FOSSEE_SUBMISSION_COPY ]]; then
+    echo "Safety marker missing. Refusing to run."
+    exit 1
+fi
+
+if [[ -d constant/polyMesh || -d processor0 ]]; then
+    echo "Generated mesh or processor data already exist."
+    echo "Use a fresh submission copy or run its Allclean first."
+    exit 1
+fi
+
+for exe in blockMesh checkMesh decomposePar mpirun simpleFoam reconstructPar; do
+    command -v "$exe" >/dev/null || {
+        echo "Missing executable: $exe"
+        exit 1
+    }
+done
+
+echo "Generating mesh..."
+blockMesh > log.blockMesh 2>&1
+
+echo "Checking mesh..."
+checkMesh > log.checkMesh 2>&1
+
+echo "Decomposing mesh into 8 subdomains..."
+decomposePar -force > log.decomposePar 2>&1
+
+echo "Running simpleFoam in parallel..."
+mpirun -np 8 simpleFoam -parallel > log.simpleFoam 2>&1
+
+echo "Reconstructing final solution..."
+reconstructPar -latestTime > log.reconstructPar 2>&1
+
+echo "Sampling pressure at x=15 m..."
+simpleFoam -postProcess -func pAvg_x15 -latestTime \
+    > log.postProcess.pAvg_x15 2>&1
+
+echo "Case execution completed."

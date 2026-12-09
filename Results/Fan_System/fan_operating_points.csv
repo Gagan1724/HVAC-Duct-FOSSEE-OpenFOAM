@@ -1,0 +1,5 @@
+control_V,Q_operating_m3_s,Q_operating_m3_h,vs_design_Q_percent,fan_static_at_operating_Pa,fan_outlet_velocity_pressure_Pa_NOMINAL,fan_total_at_operating_Pa_ESTIMATE,system_total_loss_Pa_ESTIMATE,fan_absorbed_electrical_W_DIGITIZED,interpretation
+4,0.2438296,877.79,-59.36,24.938,5.226,30.163,30.163,29.54,PRELIMINARY: stage4F total losses scaled Q^2; digitized fan + nominal outlet area
+6,0.4044198,1455.91,-32.6,68.604,14.376,82.98,82.98,95.33,PRELIMINARY: stage4F total losses scaled Q^2; digitized fan + nominal outlet area
+8,0.5664508,2039.22,-5.59,134.588,28.204,162.792,162.792,239.81,PRELIMINARY: stage4F total losses scaled Q^2; digitized fan + nominal outlet area
+10,0.7242461,2607.29,20.71,220.016,46.106,266.122,266.122,487.28,PRELIMINARY: stage4F total losses scaled Q^2; digitized fan + nominal outlet area
